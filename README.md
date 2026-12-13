@@ -1,29 +1,33 @@
 # 🏦 VAULT V2 — Digital Banking Platform
 
-A full-stack digital banking application built with **Java Spring Boot, React, and PostgreSQL**. VAULT provides a secure banking experience with account management, authentication, and financial transaction operations.
+**A full-stack digital banking simulation built with Java, Spring Boot, React, and PostgreSQL.**
 
-🌐 **Live Application:** https://vaultv2-vault-banking.vercel.app/
+VAULT V2 is a web-based banking application that demonstrates how modern banking systems can be designed using a RESTful backend, secure authentication, relational database management, and a responsive frontend.
 
-🔗 **Backend API:** https://vault-v2-vbk6.onrender.com/
+🌐 **Live Application:** [VAULT V2](https://vaultv2-vault-banking.vercel.app/)
 
----
-
-## 📸 Overview
-
-VAULT V2 is a full-stack banking simulation designed to demonstrate how a modern banking application can be structured using a frontend, backend REST API, and relational database.
-
-The application features a responsive dashboard, secure user authentication, account management, and transaction functionality.
+⚙️ **Backend:** [Render API](https://vault-v2-vbk6.onrender.com/)
 
 ---
 
-## ✨ Features
+## 📌 Project Overview
+
+VAULT V2 was developed to explore full-stack application development and understand how frontend interfaces, backend services, authentication mechanisms, and databases work together.
+
+The application provides users with a digital banking dashboard where they can manage accounts, perform banking operations, and view transaction activity.
+
+The project follows a client-server architecture, with a React frontend communicating with a Java Spring Boot backend through REST APIs.
+
+---
+
+## ✨ Key Features
 
 ### 🔐 Authentication & Security
 - User registration and login.
 - Email and password authentication.
 - BCrypt password hashing.
 - JWT-based authentication.
-- Protected banking endpoints.
+- Protected API endpoints.
 - Account ownership validation.
 
 ### 💳 Banking Operations
@@ -35,59 +39,77 @@ The application features a responsive dashboard, secure user authentication, acc
 - Money transfers.
 - Transaction history.
 
-### 📊 Dashboard
+### 📊 Banking Dashboard
 - Account balance overview.
-- Account information.
+- Account number and account type display.
 - Monthly income and expenditure overview.
 - Account activity summary.
-- Transaction insights.
+- Recent banking activity.
 
-### ☁️ Cloud Deployment
-- Frontend hosted on Vercel.
-- Backend hosted on Render.
+### ☁️ Cloud Infrastructure
+- Frontend deployment using Vercel.
+- Backend deployment using Render.
 - PostgreSQL database hosted on Supabase.
-- Flyway database migrations.
+- Database version control using Flyway migrations.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
-| Layer | Technologies |
+| Component | Technology |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS |
-| Backend | Java 21, Spring Boot |
-| Security | Spring Security, JWT, BCrypt |
-| Database | PostgreSQL, Supabase |
+| Frontend | React |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| Backend | Java 21 |
+| Framework | Spring Boot |
+| API Architecture | REST APIs |
+| Authentication | Spring Security, JWT |
+| Password Security | BCrypt |
 | ORM | Spring Data JPA, Hibernate |
+| Database | PostgreSQL |
+| Database Hosting | Supabase |
 | Database Migrations | Flyway |
-| Deployment | Vercel, Render |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 | Version Control | Git, GitHub |
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
 ```text
-              USER
-               |
-               ▼
-       REACT FRONTEND
-          (Vercel)
-               |
-               | REST API
-               | JWT Authentication
-               ▼
-       SPRING BOOT BACKEND
-           (Render)
-               |
-          Spring Data JPA
-               |
-               ▼
-        POSTGRESQL DATABASE
-            (Supabase)
+                  USER
+                   |
+                   ▼
+           REACT FRONTEND
+                VERCEL
+                   |
+                   |
+              REST APIs
+          JWT Authentication
+                   |
+                   ▼
+          SPRING BOOT BACKEND
+                 RENDER
+                   |
+                   |
+             Spring Data JPA
+                Hibernate
+                   |
+                   ▼
+           POSTGRESQL DATABASE
+                SUPABASE
 ```
 
-The frontend communicates with the backend through REST APIs. The backend handles authentication, business logic, banking operations, and database interactions.
+### Application Workflow
+
+1. Users interact with the React frontend.
+2. The frontend communicates with the Spring Boot backend through REST APIs.
+3. Spring Security handles authentication and authorization.
+4. JWT tokens are used to authenticate protected requests.
+5. Spring Data JPA and Hibernate handle database interactions.
+6. PostgreSQL stores customer, account, and transaction information.
 
 ---
 
@@ -100,15 +122,20 @@ Vault_V2/
 │   ├── src/
 │   │   └── main/
 │   │       ├── java/
+│   │       │   └── com/vault/backend/
 │   │       └── resources/
+│   │           ├── application.properties
 │   │           └── db/
 │   │               └── migration/
+│   │                   └── V1__create_banking_schema.sql
+│   │
 │   ├── pom.xml
-│   └── mvnw
+│   ├── mvnw
+│   └── mvnw.cmd
 │
 ├── vault-banking/
-│   ├── src/
 │   ├── public/
+│   ├── src/
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -117,34 +144,34 @@ Vault_V2/
 
 ---
 
-## 🚀 Running Locally
+## 🚀 Running the Project Locally
 
 ### Prerequisites
 
-Make sure you have installed:
+Install the following:
 
 - Java 21
 - Node.js and npm
-- Maven (optional, Maven Wrapper is included)
-- PostgreSQL or a Supabase project
 - Git
+- PostgreSQL or a Supabase PostgreSQL database
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/akevinsamson/Vault_V2.git
+
 cd Vault_V2
 ```
 
-### 2. Configure the backend
+### 2. Configure the Backend
 
-Navigate to the backend:
+Navigate to the backend directory:
 
 ```bash
 cd vault-backend
 ```
 
-Configure the required environment variables:
+Configure the following environment variables:
 
 ```env
 VAULT_DB_URL=jdbc:postgresql://localhost:5432/vault
@@ -154,31 +181,33 @@ VAULT_JWT_SECRET=your_secure_jwt_secret
 VAULT_CORS_ALLOWED_ORIGINS=http://localhost:5173
 ```
 
-The backend uses Flyway to manage database migrations.
+Use your own database credentials and a securely generated JWT secret.
 
-### 3. Start the backend
+Flyway automatically manages database migrations when the backend starts.
 
-On Windows:
+### 3. Start the Backend
+
+**Windows:**
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-On Linux/macOS:
+**Linux/macOS:**
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Backend development URL:
+Backend URL:
 
 ```text
 http://localhost:8081
 ```
 
-### 4. Configure the frontend
+### 4. Configure the Frontend
 
-Open another terminal:
+Open another terminal and navigate to:
 
 ```bash
 cd vault-banking
@@ -190,14 +219,19 @@ Create a `.env` file:
 VITE_API_BASE_URL=http://localhost:8081/api
 ```
 
-### 5. Install dependencies and start the frontend
+### 5. Install Dependencies
 
 ```bash
 npm install
+```
+
+### 6. Run the Frontend
+
+```bash
 npm run dev
 ```
 
-Frontend development URL:
+Frontend URL:
 
 ```text
 http://localhost:5173
@@ -207,46 +241,56 @@ http://localhost:5173
 
 ## 🌍 Production Deployment
 
-| Component | Platform |
+VAULT V2 is deployed using three cloud platforms.
+
+| Layer | Platform |
 |---|---|
 | Frontend | Vercel |
 | Backend | Render |
 | Database | Supabase PostgreSQL |
 
-Production frontend:
+**Live Links**
 
-https://vaultv2-vault-banking.vercel.app/
+- Frontend: https://vaultv2-vault-banking.vercel.app/
+- Backend: https://vault-v2-vbk6.onrender.com/
 
-Production backend:
+The production frontend communicates with the deployed backend using the `VITE_API_BASE_URL` environment variable.
 
-https://vault-v2-vbk6.onrender.com/
-
----
-
-## 🔒 Security Notes
-
-- Passwords are stored using BCrypt hashing.
-- JWT authentication protects secured API endpoints.
-- Banking operations enforce account ownership checks.
-- Database credentials and JWT secrets are configured through environment variables.
-- Sensitive configuration files should never be committed to GitHub.
-
-**Note:** VAULT V2 is an educational banking simulation and is not intended for real financial transactions or production banking use.
+The backend uses environment variables for database credentials, JWT configuration, and allowed CORS origins.
 
 ---
 
-## 🎯 Project Objectives
+## 🔒 Security Considerations
 
-This project was developed to explore and implement:
+The application incorporates several security mechanisms:
 
-- Full-stack application development.
-- REST API design and integration.
-- Object-oriented programming using Java.
-- Backend development with Spring Boot.
+- BCrypt password hashing.
+- JWT-based request authentication.
+- Protected banking endpoints.
+- Account ownership validation.
+- Environment-based secret management.
+- Database credentials kept outside source control.
+
+**Important:** This is an educational banking simulation. It is not a real financial institution and should not be used to process actual financial transactions.
+
+---
+
+## 🎯 Learning Objectives
+
+This project provided practical experience with:
+
+- Java object-oriented programming.
+- Backend development using Spring Boot.
+- Designing and consuming REST APIs.
 - Authentication and authorization.
+- JWT implementation.
 - Relational database design.
-- Database migrations.
+- PostgreSQL integration.
+- Spring Data JPA and Hibernate.
+- Database migrations using Flyway.
+- React frontend development.
 - Cloud deployment and environment configuration.
+- Git and GitHub version control.
 
 ---
 
@@ -254,10 +298,15 @@ This project was developed to explore and implement:
 
 **Kevin Samson A.**
 
-Computer Science Engineering Student
+Computer Science Engineering Student  
+Interested in Backend Development, Java, and Full-Stack Engineering.
 
-GitHub: https://github.com/akevinsamson
+**GitHub:** [@KevinSamsonA](https://github.com/KevinSamsonA)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+## ⭐ Acknowledgements
+
+Built as a learning project to explore full-stack development, backend engineering, database integration, and cloud deployment.
+
+If you find VAULT V2 interesting, consider giving the repository a ⭐!
