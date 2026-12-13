@@ -1,0 +1,33 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Java / Maven
+**/target/
+**/*.class
+
+# Local databases
+**/*.mv.db
+**/*.trace.db
+**/data/
+
+# Node
+**/node_modules/
+**/dist/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local startup logs
+startup-log.txt
+**/startup-log.txt
